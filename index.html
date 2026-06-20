@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #121212;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #1e1e1e;
+            width: 90%;
+            max-width: 400px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        .input-field {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            background-color: #2a2a2a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            color: white;
+            box-sizing: border-box;
+        }
+        .main-btn {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            background-color: #f44336;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .button-group { display: flex; gap: 10px; margin-bottom: 20px; }
+        .sub-btn { flex: 1; padding: 12px; background-color: #333; color: white; border: none; border-radius: 10px; cursor: pointer; }
+        .counter-section { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .counter-value { background-color: #f44336; padding: 5px 12px; border-radius: 15px; font-weight: bold; }
+        .footer { text-align: center; color: #b0b0b0; font-size: 14px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- الخانات فارغة -->
+        <input type="text" class="input-field" placeholder="العنوان">
+        <input type="text" class="input-field" placeholder="الموضوع">
+        <textarea class="input-field" placeholder="النص" rows="4"></textarea>
+
+        <button class="main-btn" id="sendBtn">إرسال</button>
+        <button class="main-btn">الإضافات ⚡</button>
+
+        <div class="button-group">
+            <button class="sub-btn">استخدام آخر نص</button>
+            <button class="sub-btn" id="resetBtn">تصفير العداد</button>
+        </div>
+
+        <div class="counter-section">
+            <span>عدد العمليات المرسلة:</span>
+            <div class="counter-value" id="counterValue">0</div>
+        </div>
+
+        <div class="footer">
+            <p>تواصل مع المطور @i_tth</p>
+        </div>
+    </div>
+
+    <script>
+        let count = 0;
+        document.getElementById('sendBtn').onclick = () => {
+            count++;
+            document.getElementById('counterValue').textContent = count;
+        };
+        document.getElementById('resetBtn').onclick = () => {
+            count = 0;
+            document.getElementById('counterValue').textContent = count;
+        };
+    </script>
+</body>
+</html>
